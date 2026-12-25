@@ -1,0 +1,29 @@
+file,rows,field,dtype,distinct,missing,min,max,values
+cost_rider_by_hour,24,hour,int64,24,0,0,23,"0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23"
+cost_rider_by_hour,24,rider_cost_per_order,float64,3,0,34.0,58.0,"58.0, 42.0, 34.0"
+customers,42000,customer_id,object,42000,0,,,
+customers,42000,city,object,4,0,,,"Bengaluru, Mumbai, Gurugram, Hyderabad"
+customers,42000,signup_date,object,400,0,2025-06-30,2026-08-03,
+experiment_assignment,42000,customer_id,object,42000,0,,,
+experiment_assignment,42000,experiment_group,object,2,0,,,"control, free_delivery"
+experiment_assignment,42000,assigned_at,object,1,0,,,2026-09-28
+orders,340249,order_id,object,336547,0,,,
+orders,340249,customer_id,object,40403,0,,,
+orders,340249,store_id,object,28,0,,,"SGUR06, SMUM04, SBEN04, SBEN02, SBEN00, SBEN03, SMUM01, SMUM00, SHYD06, SGUR05, SBEN06, SGUR03, SHYD03, SMUM02, SGUR00, SBEN05, SGUR02, SBEN01, SMUM03, SGUR04, SGUR01, SMUM06, SHYD05, SHYD02, SHYD00, SMUM05, SHYD01, SHYD04"
+orders,340249,rider_id,object,240,0,,,
+orders,340249,city,object,13,0,,,"Gurugram, mumbai, Bengaluru, bengaluru , Mumbai, Hyderabad, Bangalore, Bombay, Gurgaon, Hyd, hyderabad , gurugram, BLR"
+orders,340249,created_at,object,333070,0,,,
+orders,340249,source_system,object,2,0,,,"legacy_pos, app"
+orders,340249,status,object,3,0,,,"DELIVERED, REFUNDED, CANCELLED"
+orders,340249,gmv,float64,105242,0,-3166.67,4088.4,
+orders,340249,discount,float64,5120,0,0.0,75.0,
+orders,340249,delivery_fee,float64,3,0,0.0,25.0,"15.0, 25.0, 0.0"
+orders,340249,promo_code,object,2,280899,,,"SAVE15, NIGHT15"
+orders,340249,promised_minutes,int64,2,0,10,15,"10, 15"
+orders,340249,delivered_minutes,float64,24,18921,4.0,27.0,"13.0, 9.0, 10.0, 7.0, 6.0, 8.0, 15.0, 12.0, 11.0, 4.0, 5.0, 17.0, 14.0, 21.0, 19.0, 18.0, 16.0, 20.0, 22.0, 25.0, 23.0, 24.0, 26.0, 27.0"
+orders,340249,is_test,bool,2,0,False,True,"False, True"
+riders,240,rider_id,object,240,0,,,
+riders,240,city,object,4,0,,,"Bengaluru, Mumbai, Gurugram, Hyderabad"
+stores,28,store_id,object,28,0,,,"SBEN00, SBEN01, SBEN02, SBEN03, SBEN04, SBEN05, SBEN06, SMUM00, SMUM01, SMUM02, SMUM03, SMUM04, SMUM05, SMUM06, SGUR00, SGUR01, SGUR02, SGUR03, SGUR04, SGUR05, SGUR06, SHYD00, SHYD01, SHYD02, SHYD03, SHYD04, SHYD05, SHYD06"
+stores,28,city,object,4,0,,,"Bengaluru, Mumbai, Gurugram, Hyderabad"
+stores,28,night_enabled,bool,2,0,False,True,"True, False"
