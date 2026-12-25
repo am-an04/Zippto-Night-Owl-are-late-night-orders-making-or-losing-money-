@@ -43,6 +43,7 @@ def _normalize(text):
         text = re.sub(r"\b" + r"\.\s*".join(acronym) + r"\b", acronym, text)
     text = text.replace("%", " percentage ").replace("&", " and ")
     text = re.sub(r"""["'“”‘’«»„‟‹›`*_~.,!?…:()\[\]{}\/‐‑‒–—-]+""", " ", text)
+    text = re.sub(r"[·•‧∙⋅●]", " ", text)
     return " ".join(text.split())
 
 
@@ -81,12 +82,22 @@ def _match(text):
     # Avoid ignoring numerical constraints, such as a specific week or city ID.
     if not re.fullmatch(r"[a-z ]{2,160}", text):
         return None
-    text = re.sub(r"\b(?:please|show me|tell me|can you|could you|what is|what was|give me)\b", " ", text)
+    text = re.sub(
+        r"\b(?:please|show me|tell me|can you|could you|what is|what was|give me)\b",
+        " ",
+        text,
+    )
     text = " ".join(text.split())
     text = re.sub(r"\bcm\b", "contribution margin", text)
-    text = re.sub(r"\bnight order(s)? (share|percentage)\b", "share of night orders", text)
-    text = re.sub(r"\b(share|percentage) of night order(s)?\b", "share of night orders", text)
-    text = re.sub(r"\bon time( delivery)? (percentage|rate)\b", "on time delivery rate", text)
+    text = re.sub(
+        r"\bnight order(s)? (share|percentage)\b", "share of night orders", text
+    )
+    text = re.sub(
+        r"\b(share|percentage) of night order(s)?\b", "share of night orders", text
+    )
+    text = re.sub(
+        r"\bon time( delivery)? (percentage|rate)\b", "on time delivery rate", text
+    )
     text = re.sub(r"\braw utc\b", "utc", text)
     text = re.sub(r"\b(versus|vs)\b", "and", text)
     v, m, ids = index()
@@ -151,3 +162,23 @@ def ask(text):
         config={"enable_external_access": "false", "threads": "2"},
     ) as db:
         return i + 1, sql, db.sql(sql).df(), notes[i]
+
+
+def converse(question, previous=None, key="", model="llama-3.3-70b-versatile"):
+    """Keep ask() independent of the optional graph and hosted service."""
+    try:
+        from .ai.agent import answer
+
+        return answer(question, previous, key, model)
+    except Exception:
+        hit = ask(question)
+        if hit:
+            n, sql, frame, note = hit
+            return dict(
+                title=f"Q{n}", sql=sql, frame=frame, note=note, mode="Local fallback"
+            )
+        return dict(
+            title="Try one of the 12 verified questions",
+            note="The extended assistant is unavailable. Check the AI dependencies.",
+            mode="Local fallback",
+        )

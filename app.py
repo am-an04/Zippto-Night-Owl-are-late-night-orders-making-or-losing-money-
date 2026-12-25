@@ -843,26 +843,9 @@ elif section == "Forecast":
     grid(f, "forecast")
     grid(table("validation"), "validation")
 elif section == "Ask the data":
-    st.subheader("Ask the data")
-    from src.chat import ask, examples
+    from src.ai.ui import chat_panel
 
-    st.caption(
-        "Full study • local language search across 12 verified questions. Try “worst city by margin”."
-    )
-    with st.expander("Supported questions"):
-        st.write([x.split("|")[0] for x in examples])
-    q = st.chat_input("Ask about Zippto")
-    if q:
-        get_data()
-        ans = ask(q)
-        if ans:
-            i, sql, result, note = ans
-            st.write(f"Q{i} · " + table("answers").question.iloc[i - 1])
-            st.dataframe(result, hide_index=True)
-            st.write(note)
-            st.code(sql, language="sql")
-        else:
-            st.warning("Unsupported or ambiguous. Try a supported question.")
+    chat_panel(get_data)
 else:
     st.subheader("Reproduce the decision")
     st.download_button(
