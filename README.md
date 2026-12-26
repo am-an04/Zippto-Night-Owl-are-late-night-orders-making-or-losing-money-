@@ -46,12 +46,6 @@ with duckdb.connect("data/owl.duckdb", read_only=True) as db:
 - arms.csv contains assignment counts. arm.csv contains allocated accounting results. effects and weekly compare free minus control. Conversion is a fraction, gross is INR per assignee, marginal is pre-fixed CM per assignee, allocated_cm includes shared costs. AOV is per order. Intervals are 95% and unadjusted. Very small p-values can underflow to zero. Read them as below numerical precision. See integrity, balance, cohorts and cohorts_by_arm CSVs.
 - daily, folds, validation and forecast document chronological model selection. Forecast dates follow the dataset cutoff. Eight weeks of history and changing customer behavior limit extrapolation. No causal estimate of opening stores or long-term retention is available.
 
-## Public deployment and submission checklist
-
-The local download contains the private source dataset under data/. Never upload the entire package through the GitHub web uploader. The supplied page does not authorize raw republication. No secrets are needed. Review aggregate outputs before publishing. No competition entry has been sent.
-
-- [ ] Review the generated work, reproduce it personally and correct any interpretation you cannot defend. Read docs/verification.md. The organizer allows AI tools but requires solo work and personal understanding. Only certify statements that are true.
-- [ ] Create a fresh empty public GitHub repository after the 21 December unlock. From the extracted folder use the commands below. Substitute your real remote. Inspect staged paths and confirm data/, local environments and secrets are absent. Use genuine commits for further work across days. Never reconstruct or backdate history.
 
 ```powershell
 git init -b main
@@ -61,10 +55,6 @@ git commit -m "Build and validate Zippto Night Owl analysis"
 git remote add origin YOUR_REAL_GITHUB_REMOTE
 git push -u origin main
 ```
-
-- [ ] On [Streamlit Community Cloud](https://share.streamlit.io/) connect GitHub, create an app from the public repository, choose main, app.py and Python 3.12. Deploy with public access. The first Operations or chat request downloads the official archive server-side if missing and builds DuckDB. Keep outputs/ and reports/ tracked. If the source URL fails, check organizer access and checksum. If cold-start memory or access blocks the build, deploy with the locally generated DB on a host supporting private persistent storage. Do not commit the DB. Cloud cold starts, internet access and memory limits have not been verified.
-- [ ] Open the repository, dashboard and reports/Night-Owl.pdf on GitHub in a signed-out browser. Copy the actual public links. Page 1 is the CFO memo. Confirm the Night filter shows 29,343 deliveries, INR -21.52 per order and 85.72% repeat. Try a city, week, arm and store together. Check the chat and downloads.
-- [ ] Use the three-line description below only after review. Submit by Sunday 27 December 2026, 11:59 PM IST. Links lock on submission. Keep the app reachable through 31 January 2027. The brief lists 100 core points and up to 30 bonus capped at 100. The walkthrough accounts for half the final result.
 
 ### Three-line description
 
