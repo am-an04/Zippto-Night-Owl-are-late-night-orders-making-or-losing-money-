@@ -1,10 +1,20 @@
-# Zippto Night Owl
+# Night Owl
 
-India AI Open, Round 2 • Data Analyst (Build) • v1.1
+[Open the dashboard](https://zippto-night-owl4.streamlit.app/) · [Read the report](reports/Night-Owl.pdf) · [Inspect the SQL](outputs/answers.md)
 
-**Decision.** End the blanket fee waiver and test a smaller paid network. Between 28 September and 22 November 2026, 29,343 night deliveries generated INR -631,513.43 of modeled contribution. The fee waiver lifted order frequency 14.85% but cost INR 12.48 of pre-fixed night contribution per assigned user. No market covered its full night cost. A paid pilot is a recommendation to test, not an estimate of what will happen after changing prices.
+**Should Zippto waive delivery fees after midnight?** The waiver increased order frequency by 14.85% but reduced night contribution by ₹12.48 per assigned customer before fixed store costs. The recommendation was to test a smaller paid network.
 
-Start with [the report and one-page memo](reports/Night-Owl.pdf), [answers and queries](outputs/answers.md), [implementation audit](docs/audit.md), [AI review](docs/verification.md), [data model](docs/model.md) and [walkthrough guide](docs/interview.md).
+## Explore the analysis
+
+- **Operations** covers 29,343 night deliveries from 28 September to 22 November 2026. Total modeled contribution was approximately −₹6.32 lakh.
+- **Experiment** compares all 42,000 assigned customers, including those who placed no orders. The test measured the fee waiver, not store closures.
+- **Forecast** shows four weeks of projections and their uncertainty.
+
+If Streamlit is asleep, use the wake-up button. The report and SQL are available without running the dashboard.
+
+## Reproduction and checks
+
+The pipeline uses DuckDB, Python and pandas. Twelve SQL answers were checked independently against the original data. See the [data model](docs/model.md), [audit](docs/audit.md) and [verification notes](docs/verification.md).
 
 ## Windows 11 quick start
 
@@ -45,19 +55,3 @@ with duckdb.connect("data/owl.duckdb", read_only=True) as db:
 - Revenue = 0.22 × (GMV − discount) + fee. Contribution subtracts hourly rider cost, INR 7 packaging and nightly INR 2,300 per enabled store. Always divide total contribution by total matched orders. See total, city_band, trend, hour, store, capacity, arm and sensitivity CSVs. Volume scenarios hold unit economics constant.
 - arms.csv contains assignment counts. arm.csv contains allocated accounting results. effects and weekly compare free minus control. Conversion is a fraction, gross is INR per assignee, marginal is pre-fixed CM per assignee, allocated_cm includes shared costs. AOV is per order. Intervals are 95% and unadjusted. Very small p-values can underflow to zero. Read them as below numerical precision. See integrity, balance, cohorts and cohorts_by_arm CSVs.
 - daily, folds, validation and forecast document chronological model selection. Forecast dates follow the dataset cutoff. Eight weeks of history and changing customer behavior limit extrapolation. No causal estimate of opening stores or long-term retention is available.
-
-
-```powershell
-git init -b main
-git add .
-git diff --cached --name-only
-git commit -m "Build and validate Zippto Night Owl analysis"
-git remote add origin YOUR_REAL_GITHUB_REMOTE
-git push -u origin main
-```
-
-### Three-line description
-
-Cleaned 16 weeks of Zippto transactions and independently checked 12 SQL answers against the original data.  
-Measured night contribution by store and city, then tested free delivery across all 42,000 assigned customers.  
-Built a Streamlit dashboard with cohort comparisons, a four-week demand forecast and a local question assistant.
